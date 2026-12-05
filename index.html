@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>IPA Practice</title><meta name="theme-color" content="#1f6f4a"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IPA Practice">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet">
+<script defer src="html2canvas.min.js"></script>
+<script defer src="jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#fff;--card:#f5f7f6;--tx:#1d2428;--mu:#5b6670;--g:#1f6f4a;--gl:#e3f1ea;--ln:#d5dbd8;--bad:#b3392f;--badl:#f8e6e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14191a;--card:#1d2425;--tx:#e8eceb;--mu:#a3adb3;--g:#4fb584;--gl:#1f3329;--ln:#344040;--bad:#e57d73;--badl:#3a2321;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14191a;--card:#1d2425;--tx:#e8eceb;--mu:#a3adb3;--g:#4fb584;--gl:#1f3329;--ln:#344040;--bad:#e57d73;--badl:#3a2321;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:0 14px 40px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--g);color:#fff;margin:0 -14px 18px;padding:10px 14px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav b{font:600 20px 'Noto Serif',serif;margin-right:auto}
+nav button{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;margin:0;padding:6px 12px}nav button.on{background:#fff;color:#1f6f4a}
+h2,h3{font-family:'Noto Serif',Georgia,serif;margin:0 0 6px}
+button{font:inherit;cursor:pointer;border:1px solid var(--g);background:var(--g);color:#fff;border-radius:6px;padding:9px 14px;margin:3px 3px 3px 0}button.o{background:var(--bg);color:var(--g)}button:disabled{opacity:.5}
+.ipa{font-family:'Noto Serif','Charis SIL','Times New Roman',serif}.mu{color:var(--mu)}.g{color:var(--g)}.bd{color:var(--bad)}
+.ar{direction:rtl;text-align:right;font:17px/1.8 'Noto Naskh Arabic',serif}
+.lay{display:grid;grid-template-columns:minmax(0,310px) minmax(0,1fr);gap:26px}
+@media(max-width:760px){.lay{grid-template-columns:1fr}.chart{order:2}}
+.chart{border:1px solid var(--ln);border-radius:6px;padding:12px;background:var(--card);align-self:start}
+.chart h3{color:var(--g);border-bottom:2px solid var(--g);padding-bottom:4px}.cols{columns:2;column-gap:14px;font-size:14px}.cols div{break-inside:avoid;margin-bottom:3px}.cols h4{margin:8px 0 3px;color:var(--g);column-span:all}
+.row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.wd{flex:1;min-width:130px;background:var(--card);border:1px solid var(--ln);border-radius:6px;padding:7px 12px;font:600 22px 'Noto Serif',serif;display:flex;align-items:center}
+#ans{width:100%;font-size:24px;padding:9px 12px;border:2px solid var(--g);border-radius:6px;background:var(--bg);color:var(--tx);margin:4px 0}
+.kg{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 14px}.k{min-width:42px;height:42px;padding:0 9px;margin:0;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:5px;font:20px 'Noto Serif','Charis SIL',serif}.k:active{background:var(--gl);border-color:var(--g)}
+.kt{font-weight:600;margin-top:8px}
+.fb{margin:12px 0;padding:12px;border-radius:6px;border-left:5px solid var(--g);background:var(--gl)}.fb.bad{border-left-color:var(--bad);background:var(--badl)}
+.al{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start;margin:8px 0}.lbl{display:flex;flex-direction:column;font-size:12px;color:var(--mu);padding-right:6px}.lbl i,.c i{font-style:normal;height:30px;line-height:30px}
+.c{display:flex;flex-direction:column;align-items:center;min-width:30px;padding:0 4px;border-radius:4px;font-family:'Noto Serif','Charis SIL',serif;font-size:19px}.c.ok{color:var(--mu)}.c:not(.ok){background:var(--badl);outline:1px solid var(--bad)}.c:not(.ok) i:first-child{color:var(--g);font-weight:600}.c:not(.ok) i:last-child{color:var(--bad);font-weight:600}
+.er{direction:rtl;text-align:right;font:16px/1.9 'Noto Naskh Arabic',serif}.er b{direction:ltr;unicode-bidi:isolate;font-family:'Noto Serif','Charis SIL',serif;padding:0 6px;background:var(--bg);border:1px solid var(--ln);border-radius:4px}
+.card{background:var(--card);border:1px solid var(--ln);border-left:5px solid var(--bad);border-radius:6px;padding:12px 14px;margin-bottom:12px}
+.card h3{font-size:18px}
+.pdf{position:absolute;left:-10000px;top:0;width:794px;padding:24px;background:#fff;color:#1d2428;--bg:#fff;--card:#fff;--tx:#1d2428;--mu:#5b6670;--g:#1f6f4a;--gl:#e3f1ea;--ln:#cfd6d2;--bad:#b3392f;--badl:#f8e6e4;font:16px/1.55 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+</style></head><body><div class="w">
+<nav><b>IPA Practice</b><button class="on" data-v="p">Practice</button><button data-v="l">Log (<span id="cnt">0</span>)</button><button id="tg">◐</button></nav>
+<div id="vp"><div class="lay">
+<main>
+<p class="mu">Click “Show the next word” to start. Then tap the IPA symbols below to transcribe the word, and check your answer. Use “Reset the answer” to start again, or “Show correct answer” to see it.</p>
+<div class="row"><button id="nx">Show the next word</button><div class="wd" id="wd">—</div><button class="o" id="au" title="Listen">🔊</button></div>
+<p style="margin:14px 0 2px;font-weight:600">Transcribe the word using IPA symbols:</p>
+<input id="ans" class="ipa" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div><button class="o" id="rs">Reset the answer</button><button id="ck">Check your answer</button><button class="o" id="sh">Show correct answer</button></div>
+<div id="fb"></div><div id="kb"></div>
+</main>
+<aside class="chart"><h3>RP phonemes with examples</h3><div class="cols" id="ch"></div></aside>
+</div></div>
+<div id="vl" hidden><h2>Mistakes Log</h2><p class="mu">Every wrong attempt is saved here with exactly where it went wrong.</p>
+<div><button id="pdf">Save as PDF</button><button class="o" id="clr">Clear log</button></div><div class="mu" id="pm"></div><div id="ll" style="margin-top:12px"></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KB={Vowels:'iː i ɪ ʊ u uː e ə ɜː ɔː æ ʌ ɑː ɒ ɪə eə əʊ aʊ ʊə eɪ aɪ ɔɪ'.split(' '),Consonants:'b v d ɡ z ð ʒ dʒ h m n ŋ r w l j p f t k s θ ʃ tʃ l̩ n̩'.split(' '),Stress:['ˈ','ˌ']};
+const SYM=[...new Set(Object.values(KB).flat())].sort((a,b)=>b.length-a.length);
+const norm=s=>s.replace(/g/g,'ɡ').replace(/:/g,'ː').replace(/'/g,'ˈ').replace(/,/g,'ˌ').replace(/[\s\/\[\].\-]/g,'');
+const tk=s=>{s=norm(s);const o=[];for(let i=0;i<s.length;){const m=SYM.find(y=>s.startsWith(y,i));if(m){o.push(m);i+=m.length}else o.push(s[i++])}return o};
+const W=`bar bɑː
+key kiː
+more mɔː
+am æm
+ought ɔːt
+ease iːz
+ran ræn
+sat sæt
+fill fɪl
+cramped kræmpt
+sting stɪŋ
+sway sweɪ
+smoke sməʊk
+play pleɪ
+try traɪ
+quick kwɪk
+few fjuː
+split splɪt
+stream striːm
+square skweə
+bump bʌmp
+bent bent
+bank bæŋk
+belt belt
+ask ɑːsk
+bets bets
+beds bedz
+backed bækt
+bagged bæɡd
+eighth eɪtθ
+helped helpt
+banks bæŋks
+bonds bɒndz
+twelfth twelfθ
+fifths fɪfθs
+next nekst
+lapsed læpst
+twelfths twelfθs
+prompts prɒmpts
+sixths sɪksθs
+texts teksts
+morning ˈmɔːnɪŋ
+extra ˈekstrə
+better ˈbetə
+carry ˈkæri
+data ˈdeɪtə
+bottle ˈbɒtl̩
+happy ˈhæpi
+open ˈəʊpən
+sharpen ˈʃɑːpən
+photograph ˈfəʊtəɡrɑːf
+radio ˈreɪdiəʊ
+influence ˈɪnfluəns
+architect ˈɑːkɪtekt
+attend əˈtend
+character ˈkærəktə
+barracks ˈbærəks
+particular pəˈtɪkjʊlə
+molar ˈməʊlə
+monarchy ˈmɒnəki
+intimate ˈɪntɪmət
+accurate ˈækjərət
+desolate ˈdesələt
+tomorrow təˈmɒrəʊ
+potato pəˈteɪtəʊ
+carrot ˈkærət
+forget fəˈɡet
+ambassador æmˈbæsədə
+opportunity ˌɒpəˈtjuːnəti
+violet ˈvaɪələt
+postmen ˈpəʊstmən
+perhaps pəˈhæps
+stronger ˈstrɒŋɡə
+superman ˈsuːpəmæn
+autumn ˈɔːtəm
+support səˈpɔːt
+halibut ˈhælɪbət
+thorough ˈθʌrə
+borough ˈbʌrə
+gracious ˈɡreɪʃəs
+callous ˈkæləs
+easy ˈiːzi
+busy ˈbɪzi
+valley ˈvæli
+react riˈækt
+create kriˈeɪt
+appreciate əˈpriːʃieɪt
+resist rɪˈzɪst
+inane ɪˈneɪn
+enough ɪˈnʌf
+incident ˈɪnsɪdənt
+orchestra ˈɔːkɪstrə
+swimming ˈswɪmɪŋ
+liquid ˈlɪkwɪd
+optic ˈɒptɪk
+cattle ˈkætl̩
+wrestle ˈresl̩
+muddle ˈmʌdl̩
+couple ˈkʌpl̩
+trouble ˈtrʌbl̩
+struggle ˈstrʌɡl̩
+panel ˈpænl̩
+petal ˈpetl̩
+kernel ˈkɜːnl̩
+pedal ˈpedl̩
+parcel ˈpɑːsl̩
+threaten ˈθretn̩
+eaten ˈiːtn̩
+happen ˈhæpn̩
+seven ˈsevn̩
+often ˈɒfn̩
+tonight təˈnaɪt
+canary kəˈneəri
+fanatic fəˈnætɪk
+sonata səˈnɑːtə
+London ˈlʌndən
+abandon əˈbændən
+Camden ˈkæmdən
+hungry ˈhʌŋɡri
+Hungary ˈhʌŋɡəri
+father ˈfɑːðə
+camera ˈkæmrə
+apartment əˈpɑːtmənt
+about əˈbaʊt
+receive rɪˈsiːv
+around əˈraʊnd
+poetic pəʊˈetɪk
+pathetic pəˈθetɪk
+enter ˈentə
+envy ˈenvi
+equal ˈiːkwəl
+follow ˈfɒləʊ
+borrow ˈbɒrəʊ
+apply əˈplaɪ
+attract əˈtrækt
+rotate rəʊˈteɪt
+arrive əˈraɪv
+assist əˈsɪst
+maintain meɪnˈteɪn
+lovely ˈlʌvli
+divine dɪˈvaɪn
+even ˈiːvən
+correct kəˈrekt
+hollow ˈhɒləʊ
+alive əˈlaɪv
+honest ˈɒnɪst
+perfect ˈpɜːfɪkt
+money ˈmʌni
+divan dɪˈvæn
+product ˈprɒdʌkt
+balloon bəˈluːn
+larynx ˈlærɪŋks
+design dɪˈzaɪn
+entertain ˌentəˈteɪn
+resurrect ˌrezəˈrekt
+encounter ɪnˈkaʊntə
+determine dɪˈtɜːmɪn
+parody ˈpærədi
+monitor ˈmɒnɪtə
+quantity ˈkwɒntəti
+emperor ˈempərə
+custody ˈkʌstədi
+enmity ˈenməti
+mimosa mɪˈməʊzə
+disaster dɪˈzɑːstə
+synopsis sɪˈnɒpsɪs
+intellect ˈɪntəlekt
+marigold ˈmærɪɡəʊld
+alkali ˈælkəlaɪ
+stalactite ˈstæləktaɪt
+opportune ˈɒpətjuːn
+insolent ˈɪnsələnt
+derelict ˈderəlɪkt
+anthropoid ˈænθrəpɔɪd`.split('\n').map(l=>{const[w,i]=l.split(' ');return{w,i}});
+const CH=[['Vowels',[['ɪ','pit','pɪt'],['e','pet','pet'],['æ','pat','pæt'],['ʌ','putt','pʌt'],['ɒ','pot','pɒt'],['ʊ','put','pʊt'],['ə','about','əbaʊt'],['ə','upper','ʌpə'],['eɪ','bay','beɪ'],['aɪ','buy','baɪ'],['ɔɪ','boy','bɔɪ'],['ɪə','peer','pɪə'],['eə','pear','peə'],['ʊə','poor','pʊə'],['iː','key','kiː'],['ɑː','car','kɑː'],['ɔː','core','kɔː'],['uː','coo','kuː'],['ɜː','cur','kɜː'],['əʊ','go','ɡəʊ'],['aʊ','cow','kaʊ'],['i','happy','hæpi'],['u','to each','tu iːtʃ']]],['Consonants',[['p','pea','piː'],['t','toe','təʊ'],['k','cap','kæp'],['f','fat','fæt'],['θ','thing','θɪŋ'],['s','sip','sɪp'],['ʃ','ship','ʃɪp'],['h','hat','hæt'],['m','map','mæp'],['n','nap','næp'],['ŋ','hang','hæŋ'],['tʃ','chin','tʃɪn'],['b','bee','biː'],['d','doe','dəʊ'],['ɡ','gap','ɡæp'],['v','vat','væt'],['ð','this','ðɪs'],['z','zip','zɪp'],['ʒ','measure','meʒə'],['l','led','led'],['r','red','red'],['j','yet','jet'],['w','wet','wet'],['dʒ','gin','dʒɪn'],['l̩','bottle','bɒtl̩'],['n̩','button','bʌtn̩']]]];
+$('#ch').innerHTML=CH.map(([t,a])=>`<h4>${t}</h4>`+a.map(([s,w,i])=>`<div class="ipa"><b>${s}</b> as in ‘${w}’ ${i}</div>`).join('')).join('')+'<div class="mu" style="margin-top:8px">ˈ primary stress · ˌ secondary stress</div>';
+$('#kb').innerHTML=Object.entries(KB).map(([t,a])=>`<div class="kt">${t}</div><div class="kg">${a.map(s=>`<button class="k" data-s="${s}">${s}</button>`).join('')}${t=='Stress'?'<button class="k" data-s="⌫">⌫</button>':''}</div>`).join('');
+function diff(e,u){const n=e.length,m=u.length,d=Array.from({length:n+1},()=>Array(m+1).fill(0));for(let i=0;i<=n;i++)d[i][0]=i;for(let j=0;j<=m;j++)d[0][j]=j;
+for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(e[i-1]==u[j-1]?0:1));
+const o=[];let i=n,j=m;while(i>0||j>0){const c=i>0&&j>0?(e[i-1]==u[j-1]?0:1):9;if(i>0&&j>0&&d[i][j]==d[i-1][j-1]+c){o.push({k:c?'sub':'ok',e:e[i-1],u:u[j-1],p:i});i--;j--}else if(i>0&&d[i][j]==d[i-1][j]+1){o.push({k:'del',e:e[i-1],p:i});i--}else{o.push({k:'ins',u:u[j-1],p:i});j--}}return o.reverse()}
+const SN={'ˈ':'علامة النبر الأساسي','ˌ':'علامة النبر الثانوي'};
+const nm=(x)=>SN[x]?`<span>${SN[x]}</span> <b>${x}</b>`:`<b>/${esc(x)}/</b>`;
+const alg=o=>`<div class="al"><div class="lbl"><i>Correct</i><i>Yours</i></div>`+o.map(x=>`<span class="c ${x.k}"><i>${esc(x.e||'–')}</i><i>${esc(x.u||'–')}</i></span>`).join('')+'</div>';
+const errs=o=>o.filter(x=>x.k!='ok').map(x=>`<div class="er">`+(x.k=='sub'?`<span>الرمز رقم ${x.p}: كتبتَ</span> ${nm(x.u)} <span>والصحيح</span> ${nm(x.e)}`:x.k=='del'?`<span>الرمز رقم ${x.p}: ينقصك</span> ${nm(x.e)}`:`<span>بعد الرمز رقم ${x.p}: رمز زائد</span> ${nm(x.u)}`)+'</div>').join('');
+let q=[],cur=null,MEM=[];const SK='ipalog';
+const ld=()=>{try{const x=localStorage.getItem(SK);if(x)return JSON.parse(x)}catch(_){}return MEM};
+const sv=a=>{MEM=a;try{localStorage.setItem(SK,JSON.stringify(a))}catch(_){}$('#cnt').textContent=a.length};
+const ent=x=>`<div class="card"><h3>${esc(x.w)} <span class="ipa g">/${esc(x.i)}/</span></h3><div class="mu" style="font-size:13px">${new Date(x.t).toLocaleString('en-GB')} · yours: <span class="ipa">/${esc(x.u)}/</span></div>${alg(x.o)}${errs(x.o)}</div>`;
+function logv(){const a=ld();$('#cnt').textContent=a.length;$('#ll').innerHTML=a.length?a.slice().reverse().map(ent).join(''):'<div class="ar mu">لا توجد أخطاء مسجّلة بعد.</div>'}
+function next(){if(!q.length)q=W.map(x=>x).sort(()=>Math.random()-.5);cur=q.pop();$('#wd').textContent=cur.w;$('#ans').value='';$('#fb').innerHTML=''}
+$('#nx').onclick=next;$('#rs').onclick=()=>{$('#ans').value='';$('#fb').innerHTML=''};
+$('#au').onclick=()=>{if(!cur)return;try{speechSynthesis.cancel();speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(cur.w),{lang:'en-GB'}))}catch(_){}};
+$('#sh').onclick=()=>{if(!cur){$('#fb').innerHTML='<div class="fb bad">Click “Show the next word” first.</div>';return}$('#fb').innerHTML=`<div class="fb">Correct answer: <b class="ipa" style="font-size:22px">/${esc(cur.i)}/</b></div>`};
+$('#ck').onclick=()=>{const f=$('#fb');if(!cur){f.innerHTML='<div class="fb bad">Click “Show the next word” first.</div>';return}
+const u=tk($('#ans').value);if(!u.length){f.innerHTML='<div class="fb bad">Add some symbols first.</div>';return}
+const e=tk(cur.i),o=diff(e,u);
+if(o.every(x=>x.k=='ok')){f.innerHTML=`<div class="fb"><b class="g">✓ Correct!</b> <span class="ipa" style="font-size:20px">/${esc(cur.i)}/</span></div>`;return}
+const a=ld(),us=u.join(''),l=a[a.length-1];if(!(l&&l.w==cur.w&&l.u==us&&Date.now()-l.t<60000))a.push({w:cur.w,i:cur.i,u:us,o,t:Date.now()});sv(a);
+f.innerHTML=`<div class="fb bad"><b class="bd">✗ Not quite. Here is exactly where it differs:</b>${alg(o)}${errs(o)}</div>`};
+document.addEventListener('mousedown',e=>{if(e.target.closest('.k'))e.preventDefault()});
+document.addEventListener('click',e=>{const t=e.target;
+if(t.classList.contains('k')){const a=$('#ans');if(t.dataset.s=='⌫')a.value=tk(a.value).slice(0,-1).join('');else a.value+=t.dataset.s}
+else if(t.dataset.v){document.querySelectorAll('nav button[data-v]').forEach(b=>b.classList.toggle('on',b==t));$('#vp').hidden=t.dataset.v!='p';$('#vl').hidden=t.dataset.v!='l';if(t.dataset.v=='l')logv();scrollTo(0,0)}
+else if(t.id=='clr'){if(t.dataset.c){sv([]);t.dataset.c='';t.textContent='Clear log';logv()}else{t.dataset.c=1;t.textContent='Click again to confirm'}}
+else if(t.id=='pdf')mkpdf()});
+async function mkpdf(){const b=$('#pdf'),m=$('#pm'),L=ld();if(!L.length){m.textContent='The log is empty.';return}b.disabled=true;m.textContent='Preparing PDF…';let el;
+try{let d=window.claude&&await claude.use('downloads').catch(()=>null);if(!d)d={save:({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return Promise.resolve()}};
+if(!window.html2canvas||!window.jspdf){m.textContent='PDF tools are still loading, try again in a moment.';return}
+el=document.createElement('div');el.className='pdf';el.innerHTML=`<h2 style="color:#1f6f4a;border-bottom:3px solid #1f6f4a;padding-bottom:8px">IPA Practice · Mistakes Log</h2><div style="color:#5b6670;margin-bottom:14px">${L.length} mistakes · ${new Date().toLocaleDateString('en-GB')}</div>`+L.slice().reverse().map(ent).join('');document.body.appendChild(el);
+await document.fonts.ready;await new Promise(r=>setTimeout(r,300));
+const pdf=new jspdf.jsPDF({unit:'pt',format:'a4'}),Wd=523;let y=36;
+for(const c of el.children){const cv=await html2canvas(c,{scale:2,backgroundColor:'#ffffff'}),h=cv.height*Wd/cv.width;if(y>36&&y+h>806){pdf.addPage();y=36}pdf.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',36,y,Wd,h);y+=h+10}
+await d.save({filename:'ipa-mistakes-log.pdf',data:pdf.output('arraybuffer')});m.textContent='Saved ✓'}
+catch(e){m.textContent=e&&e.code=='declined'?'Cancelled.':'Could not create the PDF.'}
+finally{if(el)el.remove();b.disabled=false}}
+try{const s=localStorage.getItem('th');if(s)document.documentElement.dataset.theme=s}catch(_){}
+$('#tg').onclick=()=>{const r=document.documentElement,d=matchMedia('(prefers-color-scheme: dark)').matches,c=r.dataset.theme||(d?'dark':'light'),n=c=='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('th',n)}catch(_){}};
+$('#cnt').textContent=ld().length;
+if('serviceWorker' in navigator&&location.protocol!='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
